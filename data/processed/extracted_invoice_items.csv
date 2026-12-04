@@ -1,0 +1,4 @@
+product,quantity,unit_price,tax,line_total
+Laptop stand,2,1000.0,360.0,2360.0
+USB-C hub,1,2000.0,360.0,2360.0
+Wireless mouse,3,500.0,270.0,1770.0

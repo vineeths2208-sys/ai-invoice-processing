@@ -1,0 +1,6 @@
+vendor,invoice_number,date,quantity,unit_price,tax,total,expected_total,total_status,total_difference,duplicate,missing_invoice_number,ml_prediction,final_status
+ABC Technologies,INV-1001,2026-12-01,2,1000,360,2360,2360,Valid,0,True,False,0,Needs Review - Duplicate Invoice
+XYZ Solutions,INV-1002,2026-12-02,1,2000,360,2360,2360,Valid,0,False,False,0,Valid
+ABC Technologies,INV-1001,2026-12-01,2,1000,360,2360,2360,Valid,0,True,False,0,Needs Review - Duplicate Invoice
+Tech World,,2026-12-03,3,500,270,1770,1770,Valid,0,False,True,0,Needs Review - Missing Invoice Number
+Global Systems,INV-1004,2026-12-04,2,1000,200,2500,2200,Invalid,300,False,False,1,Needs Review - Incorrect Total

@@ -1,0 +1,6 @@
+vendor,invoice_number,date,quantity,unit_price,tax,total
+ABC Technologies,INV-1001,2026-12-01,2,1000,360,2360
+XYZ Solutions,INV-1002,2026-12-02,1,2000,360,2360
+ABC Technologies,INV-1001,2026-12-01,2,1000,360,2360
+Tech World,,2026-12-03,3,500,270,1770
+Global Systems,INV-1004,2026-12-04,2,1000,200,2500

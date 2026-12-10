@@ -24,209 +24,206 @@ st.set_page_config(
 API_URL = "http://127.0.0.1:8000/analyze"
 
 # ==========================================
-# PREMIUM GREEN DESIGN
+# CHATBOT SESSION STATE
+# ==========================================
+
+if "chat_open" not in st.session_state:
+    st.session_state.chat_open = False
+
+if "chat_messages" not in st.session_state:
+    st.session_state.chat_messages = [
+        {
+            "role": "assistant",
+            "content": (
+                "Hello! I'm your AI Invoice Assistant. "
+                "Ask me anything about your uploaded invoices."
+            )
+        }
+    ]
+
+
+# ==========================================
+# PREMIUM AI DARK DESIGN
 # ==========================================
 
 st.markdown("""
 
 <style>
-/* TWO-COLOR THEME:
-   Navy: #102A43
-   Teal: #14B8A6
-*/
-
-/* Main background */
-.stApp {
-    background: #102A43;
-    color: #ffffff;
-    font-family: "Segoe UI", sans-serif;
+:root {
+    --bg: #212121;
+    --panel: #2f2f2f;
+    --panel-soft: #383838;
+    --border: rgba(255,255,255,.10);
+    --text: #ECECEC;
+    --muted: #AFAFAF;
+    --accent: #10A37F;
+    --accent-hover: #1A8F70;
 }
 
+/* Main application */
+.stApp {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, "Segoe UI", sans-serif;
+}
 .block-container {
-    max-width: 1350px;
+    max-width: 1320px;
     padding-top: 2rem;
     padding-bottom: 4rem;
 }
-
-/* Headings */
-h1, h2, h3, h4 {
-    color: #ffffff !important;
-    font-weight: 750 !important;
+h1, h2, h3, h4, p, label, li {
+    color: var(--text);
 }
+[data-testid="stMarkdownContainer"] p { color: #D1D1D1; }
+.stCaption, [data-testid="stCaptionContainer"] { color: var(--muted) !important; }
+hr { border-color: rgba(255,255,255,.12); }
 
-/* Hero banner */
+/* Header */
 .hero {
-    background: linear-gradient(120deg, #14B8A6, #102A43);
-    padding: 42px;
+    background: linear-gradient(135deg, #303030, #252525);
+    padding: 34px 38px;
+    border: 1px solid var(--border);
     border-radius: 22px;
-    margin-bottom: 30px;
-    border: 1px solid #14B8A6;
-    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
-    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    margin-bottom: 28px;
+    box-shadow: 0 12px 32px rgba(0,0,0,.18);
 }
-
-.hero:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 20px 40px rgba(20,184,166,0.25);
-}
-
 .hero h1 {
-    color: white !important;
-    font-size: 38px;
+    color: #FFFFFF !important;
+    font-size: clamp(30px, 4vw, 40px);
+    font-weight: 750;
+    letter-spacing: -.8px;
 }
-
-.hero p {
-    color: white !important;
-    font-size: 16px;
-}
-
-/* Section headings */
+.hero p { color: #C8C8C8 !important; font-size: 15px; }
 .section-heading {
-    color: #14B8A6;
-    font-size: 26px;
-    font-weight: 800;
-    margin: 28px 0 16px 0;
+    color: #FFFFFF;
+    font-size: 23px;
+    font-weight: 700;
+    margin: 28px 0 15px;
+    letter-spacing: -.3px;
 }
 
-/* Main white cards */
+/* Content cards */
 div[data-testid="stVerticalBlockBorderWrapper"] {
-    background: #ffffff;
-    border: 1px solid #14B8A6;
-    border-radius: 20px;
-    padding: 20px;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.18);
-    transition: transform 0.3s ease,
-                box-shadow 0.3s ease,
-                border-color 0.3s ease;
+    background: #2B2B2B;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.12);
+    transition: border-color .2s ease, background .2s ease;
 }
-
-/* CARD HOVER ANIMATION */
 div[data-testid="stVerticalBlockBorderWrapper"]:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 18px 35px rgba(20,184,166,0.22);
-    border-color: #14B8A6;
+    border-color: rgba(16,163,127,.48);
+    background: #303030;
 }
 
-/* Text inside cards */
-div[data-testid="stVerticalBlockBorderWrapper"] p,
-div[data-testid="stVerticalBlockBorderWrapper"] label,
-div[data-testid="stVerticalBlockBorderWrapper"] h1,
-div[data-testid="stVerticalBlockBorderWrapper"] h2,
-div[data-testid="stVerticalBlockBorderWrapper"] h3,
-div[data-testid="stVerticalBlockBorderWrapper"] h4 {
-    color: #102A43 !important;
+/* Inputs */
+.stTextInput input, .stTextArea textarea, .stNumberInput input,
+[data-baseweb="select"] > div {
+    background: #212121 !important;
+    color: #ECECEC !important;
+    border: 1px solid #555555 !important;
+    border-radius: 12px !important;
+}
+[data-testid="stFileUploader"] {
+    background: #242424;
+    border: 1px dashed #777777;
+    border-radius: 15px;
+    padding: 15px;
+}
+[data-testid="stFileUploader"] * { color: #E5E5E5 !important; }
+[data-testid="stFileUploader"] button {
+    background: #3A3A3A !important;
+    color: #FFFFFF !important;
+    border: 1px solid #666666 !important;
+    border-radius: 10px !important;
 }
 
 /* Buttons */
-.stButton > button,
-.stDownloadButton > button {
-    background: #ffffff !important;
-    color: #102A43 !important;
-    border: 2px solid #14B8A6 !important;
-    border-radius: 14px !important;
-    padding: 12px 25px !important;
-    font-weight: 800 !important;
-    min-height: 48px;
-    transition: all 0.25s ease !important;
-    box-shadow: 0 5px 12px rgba(0,0,0,0.15);
+.stButton > button, .stDownloadButton > button,
+.stFormSubmitButton > button {
+    background: var(--accent) !important;
+    color: #FFFFFF !important;
+    border: 1px solid transparent !important;
+    border-radius: 12px !important;
+    padding: 10px 20px !important;
+    min-height: 44px;
+    font-weight: 650 !important;
+    transition: background .2s ease, transform .2s ease;
 }
-
-/* BUTTON HOVER ANIMATION */
-.stButton > button:hover,
-.stDownloadButton > button:hover {
-    background: #14B8A6 !important;
-    color: #ffffff !important;
-    border-color: #14B8A6 !important;
-    transform: translateY(-5px) scale(1.02);
-    box-shadow: 0 12px 22px rgba(20,184,166,0.35);
-}
-
-/* Button click effect */
-.stButton > button:active,
-.stDownloadButton > button:active {
-    transform: translateY(-1px) scale(0.98);
-}
-
-/* File uploader */
-[data-testid="stFileUploader"] {
-    background: #f4fffd;
-    border: 2px dashed #14B8A6;
-    border-radius: 16px;
-    padding: 18px;
-    transition: all 0.3s ease;
-}
-
-[data-testid="stFileUploader"]:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 22px rgba(20,184,166,0.18);
-}
-
-/* File uploader text */
-[data-testid="stFileUploader"] label,
-[data-testid="stFileUploader"] span,
-[data-testid="stFileUploader"] small {
-    color: #102A43 !important;
+.stButton > button:hover, .stDownloadButton > button:hover,
+.stFormSubmitButton > button:hover {
+    background: var(--accent-hover) !important;
+    transform: translateY(-1px);
 }
 
 /* Metrics */
 [data-testid="stMetric"] {
-    background: #ffffff;
-    border: 1px solid #14B8A6;
-    border-radius: 18px;
-    padding: 22px;
-    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
-    transition: transform 0.3s ease,
-                box-shadow 0.3s ease;
+    background: #2B2B2B;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
 }
+[data-testid="stMetricLabel"] { color: #BDBDBD !important; font-weight: 650 !important; }
+[data-testid="stMetricValue"] { color: #FFFFFF !important; font-weight: 750 !important; }
 
-/* METRIC HOVER ANIMATION */
-[data-testid="stMetric"]:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 15px 28px rgba(20,184,166,0.25);
-}
-
-[data-testid="stMetricLabel"] {
-    color: #102A43 !important;
-    font-weight: 700 !important;
-}
-
-[data-testid="stMetricValue"] {
-    color: #14B8A6 !important;
-    font-weight: 850 !important;
-    font-size: 32px !important;
-}
-
-/* Data tables */
-[data-testid="stDataFrame"] {
-    border: 1px solid #14B8A6;
-    border-radius: 14px;
+/* Data tables and alerts */
+[data-testid="stDataFrame"], [data-testid="stTable"] {
+    border: 1px solid var(--border);
+    border-radius: 13px;
     overflow: hidden;
 }
+[data-testid="stAlert"] { border-radius: 13px; }
+.footer { text-align:center; color:#AFAFAF; padding:25px; font-size:13px; }
 
-/* Alerts */
-[data-testid="stAlert"] {
+/* Floating chatbot launcher */
+.st-key-chat_launcher {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 999998;
+}
+.st-key-chat_launcher button {
+    background: var(--accent) !important;
+    border: 1px solid rgba(255,255,255,.18) !important;
+    border-radius: 28px !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 8px 24px rgba(0,0,0,.38);
+}
+
+/* Right-side chatbot drawer - slide in */
+.st-key-chat_drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(430px, 96vw);
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 999999;
+    background: #212121;
+    border-left: 1px solid rgba(255,255,255,.12);
+    box-shadow: -16px 0 42px rgba(0,0,0,.48);
+    padding: 22px;
+    animation: invoiceChatSlideIn .30s ease-out;
+}
+.st-key-chat_drawer [data-testid="stChatMessage"] {
+    background: #2F2F2F;
+    border: 1px solid rgba(255,255,255,.08);
     border-radius: 14px;
+    padding: 11px;
 }
-
-/* Dividers */
-hr {
-    border-color: #14B8A6;
-    opacity: 0.5;
+.st-key-chat_drawer [data-testid="stChatMessage"] p { color: #ECECEC !important; }
+.st-key-chat_drawer [data-testid="stVerticalBlockBorderWrapper"] {
+    background: #2B2B2B;
 }
-
-/* Footer */
-.footer {
-    text-align: center;
-    color: #14B8A6;
-    padding: 25px;
-    font-size: 14px;
+@keyframes invoiceChatSlideIn {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
 }
-
-/* Smooth animation */
-* {
-    scroll-behavior: smooth;
+@media (max-width: 700px) {
+    .block-container { padding-left: 1rem; padding-right: 1rem; }
+    .hero { padding: 25px; }
+    .st-key-chat_drawer { width: 100vw; }
 }
-
 </style>
 
 """, unsafe_allow_html=True)
@@ -481,6 +478,96 @@ with st.container(border=True):
 
         except Exception as error:
             st.error(f"Could not read CSV file: {error}")
+
+
+# ==========================================
+# AI INVOICE CHATBOT
+# ==========================================
+
+# Floating chatbot launcher
+with st.container(key="chat_launcher"):
+    if st.button(
+        "💬 Chat with AI",
+        key="open_invoice_chat",
+        use_container_width=True
+    ):
+        st.session_state.chat_open = not st.session_state.chat_open
+        st.rerun()
+
+
+# Right-side chatbot drawer
+if st.session_state.chat_open:
+
+    with st.container(key="chat_drawer"):
+
+        title_col, close_col = st.columns([5, 1])
+
+        with title_col:
+            st.subheader("🤖 AI Invoice Assistant")
+
+        with close_col:
+            if st.button("✖", key="close_invoice_chat"):
+                st.session_state.chat_open = False
+                st.rerun()
+
+        st.caption("Ask questions about your uploaded invoices.")
+        st.divider()
+
+        # Display the conversation
+        with st.container(height=480):
+            for message in st.session_state.chat_messages:
+                with st.chat_message(message["role"]):
+                    st.write(message["content"])
+
+        # Ask a question
+        with st.form("invoice_chat_form", clear_on_submit=True):
+            question = st.text_input(
+                "Your question",
+                placeholder="Example: What is the highest invoice total?"
+            )
+            send = st.form_submit_button(
+                "Send ➤",
+                use_container_width=True
+            )
+
+        if send and question.strip():
+            question = question.strip()
+
+            st.session_state.chat_messages.append({
+                "role": "user",
+                "content": question
+            })
+
+            try:
+                with st.spinner("Searching your invoices..."):
+                    from src.rag_pipeline import ask_invoice_question
+
+                    answer = ask_invoice_question(question)
+
+                st.session_state.chat_messages.append({
+                    "role": "assistant",
+                    "content": answer
+                })
+
+            except Exception as error:
+                st.session_state.chat_messages.append({
+                    "role": "assistant",
+                    "content": f"Sorry, the chatbot encountered an error: {error}"
+                })
+
+            st.rerun()
+
+        if st.button("🗑️ Clear Chat", key="clear_invoice_chat"):
+            st.session_state.chat_messages = []
+
+            # Also clear the RAG pipeline's in-memory conversation history.
+            try:
+                from src import rag_pipeline
+                rag_pipeline.conversation_history.clear()
+            except Exception:
+                pass
+
+            st.rerun()
 
 
 # ==========================================
